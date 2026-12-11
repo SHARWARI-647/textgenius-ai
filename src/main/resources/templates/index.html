@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Assistant</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>TextGenius AI</h1>
+        <p>Summarize, understand and chat with your text using AI.</p>
+    </header>
+
+
+    <!-- TEXT PROCESSING SECTION -->
+    <main>
+
+        <section class="input-section">
+
+            <h2>Enter Your Text</h2>
+
+            <textarea
+                    id="inputText"
+                    placeholder="Paste or type your text here...">
+            </textarea>
+
+            <div class="actions">
+
+                <button onclick="processText('SUMMARIZE')">
+                    Summarize
+                </button>
+
+                <button onclick="processText('EXPLAIN')">
+                    Explain
+                </button>
+
+                <button onclick="processText('KEY_POINTS')">
+                    Key Points
+                </button>
+
+                <button onclick="processText('GENERATE_TITLE')">
+                    Generate Title
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI RESULT SECTION -->
+        <section class="result-section">
+
+            <h2>AI Result</h2>
+
+            <div id="result">
+                Your AI-generated result will appear here.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CHAT SECTION -->
+    <section class="chat-section">
+
+        <h2>Chat with Your Text</h2>
+
+        <p class="chat-description">
+            Ask questions about the text you entered above.
+        </p>
+
+
+        <!-- CHAT TOOLBAR -->
+        <div class="chat-toolbar">
+
+            <button onclick="createNewChat()">
+                + New Chat
+            </button>
+
+            <h3>Previous Conversations</h3>
+
+        </div>
+
+
+        <!-- PREVIOUS CONVERSATIONS -->
+        <div id="sessionList" class="session-list">
+
+            Loading conversations...
+
+        </div>
+
+
+        <!-- CHAT MESSAGES -->
+        <div id="chatMessages" class="chat-messages">
+
+            <p class="welcome-message">
+                Hello! Ask me anything about your text.
+            </p>
+
+        </div>
+
+
+        <!-- CHAT INPUT -->
+        <div class="chat-input-area">
+
+            <input
+                    type="text"
+                    id="chatQuestion"
+                    placeholder="Ask a question..."
+                    autocomplete="off"
+            >
+
+            <button onclick="sendChatMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>AI Text Assistant | Powered by Spring Boot and Ollama</p>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="/js/script.js"></script>
+
+</body>
+
+</html>
